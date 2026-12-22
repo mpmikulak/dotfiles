@@ -8,29 +8,36 @@ description: Distill the current goose session, documents, PDFs, or web articles
 Distill conversations (especially the current goose session), short documents, PDFs, or web articles into clean, durable, indexable Markdown notes stored in the user's Obsidian vault, and keep the vault's root index up to date.
 
 ## Vault Configuration
+
 - **Vault root**: `~/Vaults/Knowledge-Base`
+- **Vault import**: `~/Vaults/Knowledge-Base/_import`
 - **Root index**: `~/Vaults/Knowledge-Base/INDEX.md`
 - **Folder depth limit**: Maximum **2 levels** below the vault root:
   - `~/Vaults/Knowledge-Base/<Category>/<Note Title>.md`
   - `~/Vaults/Knowledge-Base/<Category>/<Subcategory>/<Note Title>.md`
 - **No 3rd folder level**: Never create subdirectories deeper than `Category/Subcategory/`. Any categorization finer than two directory levels MUST be represented using subject tags in frontmatter.
 - **File naming**: `Title Case.md` (e.g., `Configure WireGuard Split Tunneling.md`). Avoid characters invalid in filenames (`/ \ : * ? " < > |`).
+- **File importing**: Unless specified, look in the Vault import path for new files to summarize. Do not delete files in this folder until explicitly told to.
 
 ## Workflow
 
 ### Step 1: Inspect the Vault
+
 1. Check whether `~/Vaults/Knowledge-Base` and `~/Vaults/Knowledge-Base/INDEX.md` exist.
    - If not, plan to create the vault directory and initialize `INDEX.md`.
 2. Read `INDEX.md` to learn existing categories, subcategories, and note titles.
 3. List files in any likely target category/subcategory folders to detect overlapping notes and identify valid `[[wikilink]]` targets.
 
 ### Step 2: Gather & Distill the Source
+
 Identify the input:
+
 - **Default (no file/URL specified)**: Distill the current goose session.
 - **File / PDF**: Read or extract text from the provided file(s).
 - **Web URL**: Fetch and extract the page content.
 
 Distill high-signal, durable knowledge:
+
 - **For goose sessions / AI chats**:
   - Discard conversational filler, meta-commentary, and dead ends.
   - Capture the **final verified state**: what changed, exact commands, config snippets, modified file paths, reasoning behind choices, and how to verify or revert.
@@ -41,6 +48,7 @@ Distill high-signal, durable knowledge:
   - If the source covers multiple distinct topics, automatically split them into separate atomic notes rather than combining unrelated subjects into one file.
 
 ### Step 3: Categorize, Deduplicate & Tag
+
 1. **Placement**:
    - Prefer existing categories and subcategories from `INDEX.md`.
    - Propose a new category or subcategory only when no existing one fits well.
@@ -66,9 +74,11 @@ Distill high-signal, durable knowledge:
    - Only insert `[[Note Title]]` wikilinks to notes that already exist in the vault or are being created in the current run.
 
 ### Step 4: Ask Permission Before Making Any Changes
+
 *(Autonomy Gate: Remove this step once the workflow has been verified and you want autonomous writes.)*
 
 Before creating, modifying, or deleting ANY files, present a concise plan and wait for explicit user approval:
+
 - **Actions & paths**: Each file to `Create` or `Augment` with its path relative to `~/Vaults/Knowledge-Base`
 - **Category / Subcategory** (explicitly noting any new directories)
 - **Tags**: clearly separated into **Subject tags** and **Attention tags** (plus any attention tags proposed for removal on augmented notes)
@@ -80,6 +90,7 @@ Do not write or modify any files until the user approves.
 ### Step 5: Write or Update the Note(s)
 
 #### New Note Template
+
 Before writing a new note, get the current computer's short hostname via `hostname -s` (falling back to `hostname`) for `created_host`.
 
 ```markdown
@@ -121,6 +132,7 @@ summary: "<1–2 sentence standalone summary for Bases, Dataview, and quick scan
 ```
 
 #### Augmenting an Existing Note
+
 - Get the current computer's short hostname via `hostname -s` (falling back to `hostname`).
 - Never modify `created` or `created_host`.
 - Update `updated: YYYY-MM-DD` in YAML frontmatter and update `tags` as approved.
@@ -141,16 +153,21 @@ summary: "<1–2 sentence standalone summary for Bases, Dataview, and quick scan
 ```
 
 ### Step 6: Update `INDEX.md`
+
 1. Maintain `~/Vaults/Knowledge-Base/INDEX.md` with categories as `##` headings and subcategories as `###` headings (kept alphabetical).
 2. Add or update each note entry in the format:
    `- [[Note Title]] — <concise 1-line summary>`
 3. Keep `INDEX.md` clean, readable Markdown for both Obsidian and agent navigation.
 
 ### Step 7: Verification
+
 Before reporting completion, verify:
+
 - [ ] All written files respect the 2-level maximum folder depth
 - [ ] All filenames use `Title Case.md`
 - [ ] Frontmatter is valid YAML with `title`, `created`, `created_host`, `updated`, `category`, `subcategory`, `tags`, `source_type`, `source`, and `summary`
 - [ ] For augmented notes, `created_host` was left unchanged and cross-host updates include the current hostname in the `###` heading
 - [ ] Attention tags match the note contents (e.g., `open-question` when **Open Questions** is present; `gotcha` when **Gotchas & Pitfalls** is present)
 - [ ] `INDEX.md` includes every newly created or updated note
+- [ ] After updating `INDEX.md`, verify every note created or updated is listed once, under `## <Category>` alone when `subcategory:` is blank or under `### <Subcategory>` nested under `## <Category>` when one is set, and that the file lives at the matching `Category/` or `Category/<Subcategory>/` path (matching its frontmatter).
+- [ ] Every `###` heading in `INDEX.md` corresponds to a real `Category/Subcategory/` folder on disk. Do not use catch-all subcategories like `General` or `Misc` — file such notes directly in `Category/` and use subject tags for finer categorization.
