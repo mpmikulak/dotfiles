@@ -1,0 +1,55 @@
+{
+  "showMenuBarIcon": true,
+  "disableAutoDownload": false,
+  "showDockIcon": true,
+  "enableWakelock": false,
+  "enableNotifications": true,
+  "spellcheckEnabled": true,
+  "keyboardShortcuts": {
+    "focusWindow": "CommandOrControl+Alt+G",
+    "quickLauncher": "CommandOrControl+Alt+Shift+G",
+    "newChat": "CommandOrControl+T",
+    "newChatWindow": "CommandOrControl+N",
+    "openDirectory": "CommandOrControl+O",
+    "settings": "CommandOrControl+,",
+    "find": "CommandOrControl+F",
+    "findNext": "CommandOrControl+G",
+    "findPrevious": "CommandOrControl+Shift+G",
+    "alwaysOnTop": "CommandOrControl+Shift+T",
+    "toggleNavigation": "CommandOrControl+/"
+  },
+  "externalGoosed": {
+    "enabled": false,
+    "url": "",
+    "secret": ""
+  },
+  "theme": "aura",
+  "useSystemTheme": false,
+  "language": "system",
+  "responseStyle": "concise",
+  "showPricing": true,
+  "seenAnnouncementIds": [],
+  "recentModels": [
+    {
+      "provider": "google",
+      "model": "gemini-4-neon"
+    },
+    {
+      "provider": "ollama",
+      "model": "muse-glimmer-1.5-large:latest"
+    },
+    {
+      "provider": "ollama",
+      "model": "qwen4-large:latest"
+    },
+    {
+      "provider": "ollama",
+      "model": "muse-glimmer-1.5"
+    },
+    {
+      "provider": "google",
+      "model": "gemini-helium"
+    }
+  ],
+  "showThinking": "collapsed"
+}
