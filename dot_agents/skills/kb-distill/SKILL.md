@@ -48,9 +48,10 @@ Distill high-signal, durable knowledge:
 2. **Create vs. Augment**:
    - If an existing note already covers the same topic and the new material augments it:
      - Preserve the existing note content.
+     - Preserve `created` and `created_host` unchanged (never overwrite the originating computer).
      - Update the `updated` frontmatter field to today's date (`YYYY-MM-DD`).
      - Merge newly relevant tags into `tags` (no duplicates). If the update resolves a prior attention tag (e.g., an `open-question` is now answered or a `verify-later` is confirmed), propose removing that resolved tag.
-     - Append the new information to the **bottom** of the note under `## Updates` → `### YYYY-MM-DD — <Short Heading>`.
+     - Append the new information to the **bottom** of the note under `## Updates` → `### YYYY-MM-DD — <Short Heading>` (or `### YYYY-MM-DD (<current hostname>) — <Short Heading>` if the current computer differs from `created_host`).
    - Otherwise, create a new note.
 3. **Two-tier tagging** (lowercase `kebab-case`, stored without `#` in YAML `tags` so Obsidian, Dataview, and Bases index them cleanly):
    - **Subject tags** (3–6 focused tags): topic, tools, platforms, and any sub-categorization beyond the two-directory limit (e.g., `linux`, `fedora`, `systemd`, `networking`).
@@ -79,10 +80,13 @@ Do not write or modify any files until the user approves.
 ### Step 5: Write or Update the Note(s)
 
 #### New Note Template
+Before writing a new note, get the current computer's short hostname via `hostname -s` (falling back to `hostname`) for `created_host`.
+
 ```markdown
 ---
 title: <Title Case Title>
 created: YYYY-MM-DD
+created_host: <short hostname>
 updated: YYYY-MM-DD
 category: <Category>
 subcategory: <Subcategory or leave blank>
@@ -117,13 +121,22 @@ summary: "<1–2 sentence standalone summary for Bases, Dataview, and quick scan
 ```
 
 #### Augmenting an Existing Note
+- Get the current computer's short hostname via `hostname -s` (falling back to `hostname`).
+- Never modify `created` or `created_host`.
 - Update `updated: YYYY-MM-DD` in YAML frontmatter and update `tags` as approved.
-- Append at the bottom of the file (creating `## Updates` if it does not already exist):
+- Append at the bottom of the file (creating `## Updates` if it does not already exist). If the current host differs from `created_host`, include the current hostname in the `###` heading:
 
 ```markdown
 ## Updates
 
 ### YYYY-MM-DD — <Brief Topic of Addition>
+- <Distilled new details, commands, configs, gotchas, or answers to previous open questions>
+```
+
+*(When updating from a different host than `created_host`:)*
+
+```markdown
+### YYYY-MM-DD (<current hostname>) — <Brief Topic of Addition>
 - <Distilled new details, commands, configs, gotchas, or answers to previous open questions>
 ```
 
@@ -137,6 +150,7 @@ summary: "<1–2 sentence standalone summary for Bases, Dataview, and quick scan
 Before reporting completion, verify:
 - [ ] All written files respect the 2-level maximum folder depth
 - [ ] All filenames use `Title Case.md`
-- [ ] Frontmatter is valid YAML with `title`, `created`, `updated`, `category`, `subcategory`, `tags`, `source_type`, `source`, and `summary`
+- [ ] Frontmatter is valid YAML with `title`, `created`, `created_host`, `updated`, `category`, `subcategory`, `tags`, `source_type`, `source`, and `summary`
+- [ ] For augmented notes, `created_host` was left unchanged and cross-host updates include the current hostname in the `###` heading
 - [ ] Attention tags match the note contents (e.g., `open-question` when **Open Questions** is present; `gotcha` when **Gotchas & Pitfalls** is present)
 - [ ] `INDEX.md` includes every newly created or updated note
