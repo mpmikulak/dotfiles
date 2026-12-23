@@ -1,0 +1,18 @@
+# GitHub
+Host github.com
+  HostName github.com
+  User git
+  IdentityFile ~/.ssh/keys/ssh-auth-git.pub
+  IdentitiesOnly yes
+
+# Self-hosted Gitea
+Host git.o-net.fun
+  HostName git.o-net.fun
+  User git
+  IdentityFile ~/.ssh/keys/ssh-auth-git.pub
+  IdentitiesOnly yes
+
+# Servers (if using a separate infra key)
+Host *.homelab.internal
+  IdentityFile ~/.ssh/keys/ssh-auth-infra.pub
+  IdentitiesOnly yes
