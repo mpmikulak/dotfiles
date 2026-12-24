@@ -1,2 +1,5 @@
-# mm@host-* ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFNrO1gDPTRkFK6iXLiccprnyFMBTlYlRulJBp+d5Ava mpmikulak@gmail.com
-mm@host-* ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPbUeIVqWQk0vlOviL4QM8y/wPurQwBRXBI7q6MS0oFi mpmikulak@gmail.com
+# Active signing key
+mpmikulak@gmail.com namespaces="git,file" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPbUeIVqWQk0vlOviL4QM8y/wPurQwBRXBI7q6MS0oFi mpmikulak@gmail.com
+
+# Retired key (Valid for historical commits only)
+mpmikulak@gmail.com namespaces="git,file",valid-before="20261224" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFNrO1gDPTRkFK6iXLiccprnyFMBTlYlRulJBp+d5Ava mpmikulak@gmail.com
