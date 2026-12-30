@@ -1,6 +1,6 @@
 ---
 name: kb-ask
-description: Answer questions by prioritizing the user's local Obsidian knowledge base (~/Vaults/Knowledge-Base) via INDEX.md. Strictly read-only: checks host compatibility, surfaces attention tags and caveats, falls back cleanly to outside sources when needed, reports index drift, and proposes note updates for kb-edit without modifying files.
+description: "Answer questions by prioritizing the user's local Obsidian knowledge base (~/Vaults/Knowledge-Base) via INDEX.md. Strictly read-only: checks host compatibility, surfaces attention tags and caveats, falls back cleanly to outside sources when needed, reports index drift, and proposes note updates for kb-edit without modifying files."
 ---
 
 # Personal Knowledge Base Q&A (`kb-ask`)
