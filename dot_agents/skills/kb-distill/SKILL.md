@@ -117,7 +117,7 @@ tags:
   - <subject-tag-2>
   - <attention-tag-if-applicable>
 source_type: <goose-session | document | pdf | web-article | notes>
-source: "<_source/<filename>, brief session description, or URL>"
+source: "<filename>, brief session description, or URL>"
 summary: "<1–2 sentence standalone summary for Bases, Dataview, and quick scanning>"
 ---
 
@@ -184,3 +184,4 @@ Before reporting completion, verify:
 - [ ] After updating `INDEX.md`, verify every note created or updated is listed once, under `## <Category>` alone when `subcategory:` is blank or under `### <Subcategory>` nested under `## <Category>` when one is set, and that the file lives at the matching `Category/` or `Category/<Subcategory>/` path (matching its frontmatter)
 - [ ] Every `###` heading in `INDEX.md` corresponds to a real `Category/Subcategory/` folder on disk. Do not use catch-all subcategories like `General` or `Misc`—file such notes directly in `Category/` and use subject tags for finer categorization
 - [ ] For any file distilled from `_import/`, verify it was moved cleanly to `_source/` after approval, no longer remains in `_import/`, and matches the `_source/<filename>` path recorded in frontmatter
+
